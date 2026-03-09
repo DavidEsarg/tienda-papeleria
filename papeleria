@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# Precios de referencia en pesos colombianos 
+productos=("Lápiz de grafito HB" "Borrador de nata" "Cuaderno 100hj" "Esfero azul" "Marcador resaltador" "Regla 30cm" "Tijeras escolares" "Colbón 60ml" "Carpeta cartón" "Block de hojas")
+precios=(1000 1200 5500 1500 3000 2000 4000 3500 2500 6000)
+total_final=0
+
+echo "--- SISTEMA DE VENTAS PAPELERÍA ---"
+
+for i in ${!productos[@]}; do
+    # El usuario indica cuántas unidades desea [cite: 4]
+    read -p "Unidades de ${productos[$i]} (\$${precios[$i]}): " cant
+    
+    # Cálculo por producto: cantidad por precio unitario [cite: 4]
+    subtotal=$((cant * precios[$i]))
+    echo "Subtotal para este producto: \$${subtotal}"
+    
+    # Acumulación para el valor total final [cite: 4]
+    total_final=$((total_final + subtotal))
+done
+
+echo "-------------------------------------------"
+echo "VALOR TOTAL FINAL DE LA COMPRA: \$${total_final}"
+echo "-----------------------------------------
